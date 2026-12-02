@@ -69,6 +69,7 @@ if [[ $UNINSTALL == 1 ]]; then
   "$BIN" revoke  || true
   "$BIN" unhide  || true
   rm -f "$HOME/.local/bin/$APP" "$HOME/.config/systemd/user/$APP.service"
+  "$HERE/gui/install.sh" --uninstall || true
   sudo rm -f /etc/modules-load.d/$APP.conf /etc/udev/rules.d/70-$APP-nimbus.rules
   systemctl --user daemon-reload || true
   ok "removed binary, unit and udev rules"
@@ -203,6 +204,17 @@ if [[ $DO_HIDE == 1 ]]; then
     fi
   else
     ok "nothing to hide"
+  fi
+fi
+
+# --------------------------------------------------------- hotkey editor ---
+step "Hotkey editor"
+if [[ -x $HERE/gui/install.sh ]]; then
+  note "hd2-macro-gui: pick what keys 0-9 do, from the app launcher"
+  if ask "install the hotkey editor?"; then
+    "$HERE/gui/install.sh" || warn "hotkey editor install failed (optional), see gui/install.sh"
+  else
+    warn "skipped -- run gui/install.sh later"
   fi
 fi
 

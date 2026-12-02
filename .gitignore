@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
 pi-outpost.config.json
+
+# graft local graph cache — regenerable, not committed
+/graft/
+
+# GUI build output
+/gui/target/

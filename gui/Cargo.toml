@@ -1,0 +1,17 @@
+[package]
+name = "hd2-macro-gui"
+version = "0.1.0"
+edition = "2021"
+description = "Pick what keys 0-9 do for hd2-macro, and save to its config"
+license = "MIT"
+
+[dependencies]
+eframe = "0.38"
+toml_edit = "0.25"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

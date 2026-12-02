@@ -199,6 +199,31 @@ picks the changes up within a few seconds:
 hd2-macro list        # show what the 0-9 keys are bound to
 ```
 
+### Picking keys 0-9 in a window
+
+`gui/` is a small Rust program (egui) that shows the keys `0`-`9`, each with a
+dropdown of every stratagem, macro and special target (`toggle`, `panic`,
+`wake`) from your own config. Pick, press **Save** (or Ctrl+S), and it writes
+the digit entries under `[hotkeys]` and tells the running daemon to reload, so
+the change is live at once.
+
+```bash
+gui/install.sh            # binary -> ~/.local/bin, "HD2 Macro Hotkeys" -> the app launcher
+hd2-macro-gui             # or just run it
+```
+
+`install.sh` runs this for you. A prebuilt x86_64 binary is committed in
+`gui/bin/`, so no Rust toolchain is needed; on another CPU it builds from source.
+After changing the code, `gui/install.sh --build` rebuilds, refreshes
+`gui/bin/` and reinstalls. `gui/install.sh --uninstall` removes it.
+
+It only touches the ten digit entries. Comments, ordering, chords like
+`ALT+SHIFT+M` and every other table are left as they were, and the file is
+replaced atomically. If you edit the file elsewhere while the window is open,
+Save re-reads it first so those edits are kept; **Reload file** pulls them into
+the window. Set `XDG_CONFIG_HOME` to point it at a different config. If the
+daemon is not running, the file is still saved and used on the next start.
+
 ### Editing the config
 
 The daemon watches `~/.config/hd2-macro/config.toml` and picks up changes
